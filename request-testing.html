@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Send an enquiry about asbestos testing for a residential or commercial property in Beaumont, Texas.">
-  <title>Request Asbestos Testing Information | Beaumont</title>
+  <meta name="description" content="Send an enquiry about asbestos concerns or testing for a residential or commercial property in Beaumont, Texas.">
+  <title>Send an Asbestos Testing Enquiry | Beaumont</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -27,7 +27,7 @@
       <div class="container">
         <p class="eyebrow">BEAUMONT, TEXAS</p>
         <h1>Tell us what you need.</h1>
-        <p class="hero-intro">Share a few details about your property and your asbestos testing enquiry. We can use this information to understand what kind of independent service provider may be relevant.</p>
+        <p class="hero-intro">Share a few details about your property and your asbestos concern. We use this information to understand your enquiry and whether an independent professional referral may be appropriate.</p>
       </div>
     </section>
 
@@ -35,15 +35,130 @@
       <div class="container two-column">
         <div>
           <p class="eyebrow">YOUR ENQUIRY</p>
-          <h2>What information should you prepare?</h2>
-          <p>It may help to know the property's location, whether it is residential or commercial, which materials concern you and whether any building work is planned.</p>
-          <p>You do not need to disturb or collect a material sample to make an enquiry.</p>
+          <h2>What information is useful?</h2>
+          <p>It may help to know the property's ZIP code, whether it is residential or commercial, which materials or areas concern you, and whether building work is planned.</p>
+          <p>You do not need to identify a material, disturb it or collect a sample to make an enquiry.</p>
+
+          <h3>What happens after you submit?</h3>
+          <p>Your enquiry is received by Beaumont Asbestos Testing, an independent referral service. We review the information and may contact you using your preferred method.</p>
+          <p>If you give permission, relevant details may be shared with an appropriate independent professional so they can consider your enquiry and, where appropriate, contact you.</p>
+          <p>Submitting an enquiry does not book a service or guarantee that a professional is available.</p>
         </div>
-        <div class="hero-panel">
-          <h2>Enquiry form coming next</h2>
-          <p>We are preparing a secure enquiry process. We will only invite you to submit personal information once the form can reliably deliver your enquiry.</p>
-          <p><strong>For now, please do not send sensitive personal information through this page.</strong></p>
-          <p>There is not yet a live submission form or a confirmed provider connection.</p>
+
+        <div class="hero-panel enquiry-panel">
+          <p class="eyebrow">ENQUIRY FORM</p>
+          <h2>Send your enquiry</h2>
+          <p>Fields marked with * are required.</p>
+
+          <form id="enquiry-form" novalidate>
+            <fieldset>
+              <legend>1. Your contact details</legend>
+
+              <div class="form-field">
+                <label for="full_name">Full name *</label>
+                <input id="full_name" name="full_name" type="text" maxlength="120" autocomplete="name" required>
+                <span class="field-error" id="error-full_name"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="email">Email address *</label>
+                <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required>
+                <span class="field-error" id="error-email"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="phone">Phone number <span class="optional">(optional)</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Include area code">
+                <span class="field-error" id="error-phone"></span>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>2. About the property</legend>
+
+              <div class="form-field">
+                <label for="zip_code">Property ZIP code *</label>
+                <input id="zip_code" name="zip_code" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}(-[0-9]{4})?" maxlength="10" placeholder="e.g. 77701" required>
+                <span class="field-error" id="error-zip_code"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="property_type">Property type *</label>
+                <select id="property_type" name="property_type" required>
+                  <option value="">Choose a property type</option>
+                  <option value="residential">Residential home</option>
+                  <option value="rental">Rental property</option>
+                  <option value="commercial">Commercial property</option>
+                  <option value="industrial">Industrial property</option>
+                  <option value="other">Other</option>
+                </select>
+                <span class="field-error" id="error-property_type"></span>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>3. Your reason for contacting us</legend>
+
+              <div class="form-field">
+                <label for="enquiry_reason">Which best describes your situation? *</label>
+                <select id="enquiry_reason" name="enquiry_reason" required>
+                  <option value="">Choose the closest match</option>
+                  <option value="material_concern">I'm concerned about a building material</option>
+                  <option value="before_building_work">I'm planning renovation, repair or demolition</option>
+                  <option value="disturbed_material">A material has been damaged, uncovered or disturbed</option>
+                  <option value="managed_property">I need asbestos information for a property I manage</option>
+                </select>
+                <span class="field-error" id="error-enquiry_reason"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="description">Please describe your concern or the work involved *</label>
+                <textarea id="description" name="description" rows="6" maxlength="3000" required placeholder="Tell us what you have noticed, which area or material concerns you, or what work you are planning. You do not need to identify the material."></textarea>
+                <span class="field-hint">Please do not include sensitive personal information.</span>
+                <span class="field-error" id="error-description"></span>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>4. How should we contact you?</legend>
+
+              <div class="form-field">
+                <label for="preferred_contact">Preferred contact method *</label>
+                <select id="preferred_contact" name="preferred_contact" required>
+                  <option value="">Choose a contact method</option>
+                  <option value="email">Email</option>
+                  <option value="phone">Phone</option>
+                </select>
+                <span class="field-hint">If you choose phone, please provide a phone number above.</span>
+                <span class="field-error" id="error-preferred_contact"></span>
+              </div>
+            </fieldset>
+
+            <fieldset class="consent-fieldset">
+              <legend>Permission to share your enquiry</legend>
+              <label class="consent-label" for="share_consent">
+                <input id="share_consent" name="share_consent" type="checkbox" required>
+                <span>I agree that Beaumont Asbestos Testing may share relevant details of my enquiry with an appropriate independent professional so they can consider my request and, where appropriate, contact me. I understand that no professional has necessarily been selected or agreed to take my enquiry. *</span>
+              </label>
+              <span class="field-error" id="error-share_consent"></span>
+              <p class="field-hint">Your information will be handled as described in our <a href="privacy.html">Privacy Notice</a>.</p>
+            </fieldset>
+
+            <div class="honeypot" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-field turnstile-field">
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAGd8sNasGJMUnfA3"></div>
+              <span class="field-error" id="error-turnstile"></span>
+            </div>
+
+            <div id="form-message" class="form-message" role="status" aria-live="polite" tabindex="-1"></div>
+
+            <button class="button button-primary submit-button" id="submit-enquiry" type="submit">Send enquiry</button>
+            <p class="field-hint">By submitting, you confirm that the information provided is accurate to the best of your knowledge.</p>
+          </form>
         </div>
       </div>
     </section>
@@ -62,11 +177,16 @@
     <div class="container footer-inner">
       <a class="brand brand-footer" href="index.html"><span class="brand-mark">B</span><span>Beaumont <strong>Asbestos Testing</strong></span></a>
       <p>This website is an independent referral service, not an asbestos testing or inspection company. Services are provided by independent third-party professionals. No provider relationship or availability is guaranteed.</p>
-      <div class="footer-links"><a href="index.html">Home</a></div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
       <small>© <span id="year"></span> Beaumont Asbestos Testing. All rights reserved.</small>
     </div>
   </footer>
 
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/enquiry-form.js" defer></script>
 </body>
 </html>

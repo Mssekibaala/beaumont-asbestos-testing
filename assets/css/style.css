@@ -109,3 +109,50 @@ h3 { font-size: 20px; margin-bottom: 12px; }
   .hero-actions { align-items: flex-start; flex-direction: column; gap: 17px; }
   .cta-inner { align-items: flex-start; flex-direction: column; }
 }
+
+/* Enquiry form */
+.enquiry-panel { padding: 32px; }
+.enquiry-panel > p:not(.eyebrow) { color: var(--muted); font-size: 13px; }
+.enquiry-panel fieldset { border: 0; border-top: 1px solid var(--line); padding: 22px 0 5px; margin: 22px 0 0; min-width: 0; }
+.enquiry-panel legend { color: var(--navy); font-size: 16px; font-weight: 700; padding: 0 10px 0 0; }
+.form-field { margin: 0 0 19px; }
+.form-field label { display: block; color: var(--navy); font-size: 13px; font-weight: 700; margin-bottom: 7px; }
+.form-field input:not([type="checkbox"]),
+.form-field select,
+.form-field textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #cbd6d2;
+  border-radius: 5px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+.form-field textarea { min-height: 135px; resize: vertical; }
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.optional, .field-hint { color: var(--muted); font-size: 12px; font-weight: 400; }
+.field-hint { display: block; margin: 6px 0 0; }
+.field-hint a { color: var(--teal-dark); }
+.field-error { display: block; color: #a32929; font-size: 12px; margin-top: 5px; }
+.field-error:empty { display: none; }
+.consent-fieldset .consent-label { display: flex; align-items: flex-start; gap: 11px; color: var(--ink); font-size: 13px; line-height: 1.55; }
+.consent-label input { flex: 0 0 auto; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--teal); }
+.honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.turnstile-field { margin-top: 22px; }
+.form-message { display: none; margin: 18px 0; padding: 13px 15px; border-radius: 5px; font-size: 14px; }
+.form-message.is-visible { display: block; }
+.form-message.is-success { background: #edf5ef; color: #205b35; border: 1px solid #c9dfcf; }
+.form-message.is-error { background: #fbefed; color: #8c2923; border: 1px solid #e8c9c5; }
+.submit-button { border: 0; cursor: pointer; width: 100%; font: inherit; font-weight: 700; }
+.submit-button:disabled { opacity: .65; cursor: wait; }
+@media (max-width: 800px) {
+  .enquiry-panel { padding: 27px; }
+}
