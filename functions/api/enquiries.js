@@ -331,8 +331,9 @@ export async function onRequestPost({ request, env }) {
           enquiry_reason,
           description,
           preferred_contact,
-          share_consent
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+          share_consent,
+          last_meaningful_contact_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
       `)
       .bind(
         enquiryId,
