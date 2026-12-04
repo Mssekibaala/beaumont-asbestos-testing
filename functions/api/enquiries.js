@@ -129,6 +129,84 @@ async function verifyTurnstile(token, secret, hostname) {
   );
 }
 
+async function sendEnquiryNotification(env, enquiryId, reason, propertyType) {
+  let notificationStatus = "failed";
+
+  try {
+    if (
+      !env.CLOUDFLARE_ACCOUNT_ID ||
+      !env.CLOUDFLARE_EMAIL_API_TOKEN ||
+      !env.ENQUIRY_NOTIFICATION_TO
+    ) {
+      throw new Error("Email notification configuration is incomplete.");
+    }
+
+    const response = await fetch(
+      `https://api.cloudflare.com/client/v4/accounts/${env.CLOUDFLARE_ACCOUNT_ID}/email/sending/send`,
+      {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${env.CLOUDFLARE_EMAIL_API_TOKEN}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          from: "notifications@beaumontasbestostesting.com",
+          to: [env.ENQUIRY_NOTIFICATION_TO],
+          subject: "New website enquiry received",
+          text: [
+            "A new website enquiry has been saved.",
+            "",
+            `Reference: ${enquiryId}`,
+            `Enquiry category: ${reason}`,
+            `Property type: ${propertyType}`,
+            "",
+            "Please retrieve the enquiry through the private review process."
+          ].join("\n")
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    const delivered = Array.isArray(result?.result?.delivered)
+      && result.result.delivered.includes(env.ENQUIRY_NOTIFICATION_TO);
+
+    const queued = Array.isArray(result?.result?.queued)
+      && result.result.queued.includes(env.ENQUIRY_NOTIFICATION_TO);
+
+    if (response.ok && result.success === true && (delivered || queued)) {
+      notificationStatus = "sent";
+    } else {
+      console.error(
+        "Enquiry email notification failed:",
+        response.status,
+        result.errors?.map(item => item.code)
+      );
+    }
+  } catch (error) {
+    console.error("Enquiry email notification failed:", error.message);
+  }
+
+  try {
+    await env.beaumont_enquiries
+      .prepare(`
+        UPDATE enquiries
+        SET
+          notification_status = ?,
+          notification_attempts = notification_attempts + 1,
+          notification_sent_at = CASE
+            WHEN ? = 'sent' THEN strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+            ELSE notification_sent_at
+          END
+        WHERE id = ?
+      `)
+      .bind(notificationStatus, notificationStatus, enquiryId)
+      .run();
+  } catch (error) {
+    console.error("Enquiry notification tracking update failed:", error);
+  }
+}
+
 export async function onRequestPost({ request, env }) {
   if (!env.beaumont_enquiries) {
     return jsonResponse(
@@ -275,6 +353,14 @@ export async function onRequestPost({ request, env }) {
       500
     );
   }
+
+  // The enquiry is safely stored. Notification failure must not affect visitor success.
+  await sendEnquiryNotification(
+    env,
+    enquiryId,
+    values.reason,
+    values.propertyType
+  );
 
   return jsonResponse({
     success: true,
