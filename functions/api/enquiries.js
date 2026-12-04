@@ -133,12 +133,6 @@ async function sendEnquiryNotification(env, enquiryId, reason, propertyType) {
   let notificationStatus = "failed";
 
   try {
-    console.error("Email notification configuration check:", {
-      hasAccountId: Boolean(env.CLOUDFLARE_ACCOUNT_ID),
-      hasApiToken: Boolean(env.CLOUDFLARE_EMAIL_API_TOKEN),
-      hasRecipient: Boolean(env.ENQUIRY_NOTIFICATION_TO)
-    });
-
     if (
       !env.CLOUDFLARE_ACCOUNT_ID ||
       !env.CLOUDFLARE_EMAIL_API_TOKEN ||
