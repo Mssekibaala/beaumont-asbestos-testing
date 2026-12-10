@@ -3,6 +3,7 @@ pages_build_output_dir = "dist"
 compatibility_date = "2026-12-01"
 
 [env.production.vars]
+CLOUDFLARE_ACCOUNT_ID = "65dd47c64bb53a48f80acf72f4ce6ce9"
 VOICE_AGENT_BASE_URL = "https://rank-and-rent-voice-agent.onrender.com"
 VOICE_AGENT_HANDOFF_ENABLED = "false"
 
