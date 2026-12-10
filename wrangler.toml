@@ -10,4 +10,4 @@ VOICE_AGENT_HANDOFF_ENABLED = "false"
 [[env.production.d1_databases]]
 binding = "beaumont_enquiries"
 database_name = "beaumont-enquiries"
-database_id = "c0ff5978-dad5-44b8-bbb9-e0b96f802c29"
+database_id = "d3e3cee3-6034-4304-b90b-309cf2141abd"
