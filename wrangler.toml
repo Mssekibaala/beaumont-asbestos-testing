@@ -9,3 +9,7 @@ compatibility_date = "2026-12-01"
 binding = "beaumont_enquiries"
 database_name = "beaumont-enquiries"
 database_id = "c0ff5978-dad5-44b8-bb9b-e0b96f802c29"
+
+[vars]
+VOICE_AGENT_BASE_URL = "https://rank-and-rent-voice-agent.onrender.com"
+VOICE_AGENT_HANDOFF_ENABLED = "false"
