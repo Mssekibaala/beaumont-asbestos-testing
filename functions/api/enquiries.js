@@ -119,9 +119,22 @@ async function verifyTurnstile(token, secret, hostname) {
     }
   );
 
-  if (!response.ok) return false;
+  if (!response.ok) {
+    console.warn("[Turnstile] Siteverify HTTP failure", {
+      status: response.status
+    });
+
+    return false;
+  }
 
   const result = await response.json();
+
+  console.info("[Turnstile] Siteverify result", {
+    success: result.success === true,
+    errorCodes: result["error-codes"] || [],
+    returnedHostname: result.hostname || null,
+    expectedHostname: hostname
+  });
 
   return (
     result.success === true &&
