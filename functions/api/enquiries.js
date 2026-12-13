@@ -119,38 +119,9 @@ async function verifyTurnstile(token, secret, hostname) {
     }
   );
 
-  if (!response.ok) {
-    let errorCodes = [];
-    let responseFormat = "json";
-
-    try {
-      const failure = await response.json();
-
-      if (Array.isArray(failure["error-codes"])) {
-        errorCodes = failure["error-codes"];
-      }
-    } catch {
-      responseFormat = "non-json";
-    }
-
-    console.warn("[Turnstile] Siteverify HTTP failure", {
-      status: response.status,
-      errorCodes,
-      responseFormat,
-      contentType: response.headers.get("content-type")
-    });
-
-    return false;
-  }
+  if (!response.ok) return false;
 
   const result = await response.json();
-
-  console.info("[Turnstile] Siteverify result", {
-    success: result.success === true,
-    errorCodes: result["error-codes"] || [],
-    returnedHostname: result.hostname || null,
-    expectedHostname: hostname
-  });
 
   return (
     result.success === true &&

@@ -153,6 +153,8 @@ if (form) {
           "success"
         );
 
+        submitButton.textContent = "Request received";
+
         form.querySelectorAll("input, select, textarea, button").forEach((element) => {
           element.disabled = true;
         });
