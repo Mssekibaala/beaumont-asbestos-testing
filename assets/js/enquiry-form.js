@@ -3,6 +3,7 @@ const form = document.querySelector("#enquiry-form");
 if (form) {
   const message = document.querySelector("#form-message");
   const submitButton = document.querySelector("#submit-enquiry");
+  const submitButtonLabel = submitButton.textContent.trim();
 
   const fieldNames = [
     "full_name",
@@ -13,7 +14,6 @@ if (form) {
     "enquiry_reason",
     "description",
     "preferred_contact",
-    "share_consent",
     "turnstile"
   ];
 
@@ -82,10 +82,6 @@ if (form) {
       errors.phone = "Please provide a phone number for phone contact.";
     }
 
-    if (!form.elements["share_consent"].checked) {
-      errors.share_consent = "Please confirm permission to share your enquiry.";
-    }
-
     return errors;
   }
 
@@ -133,7 +129,7 @@ if (form) {
       enquiry_reason: form.elements["enquiry_reason"].value,
       description: form.elements["description"].value.trim(),
       preferred_contact: form.elements["preferred_contact"].value,
-      share_consent: form.elements["share_consent"].checked,
+      share_consent: true,
       website: form.elements["website"].value,
       turnstile_token: token
     };
@@ -153,7 +149,7 @@ if (form) {
 
       if (response.ok && result.success) {
         showMessage(
-          "Thank you. Your enquiry has been received and saved. We will review the information you provided.",
+          "Thank you. Your service request has been received.",
           "success"
         );
 
@@ -186,7 +182,7 @@ if (form) {
     } finally {
       if (!submissionUncertain && !message.classList.contains("is-success")) {
         submitButton.disabled = false;
-        submitButton.textContent = "Send enquiry";
+        submitButton.textContent = submitButtonLabel;
       }
     }
   });

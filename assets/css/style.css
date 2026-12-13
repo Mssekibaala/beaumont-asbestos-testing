@@ -27,6 +27,7 @@ a { color: inherit; }
 .main-nav a[aria-current="page"] { color: var(--teal-dark); }
 .main-nav .nav-cta { background: var(--teal); color: white; padding: 11px 18px; border-radius: 5px; }
 .main-nav .nav-cta:hover { background: var(--teal-dark); color: white; }
+.main-nav .nav-cta[aria-current="page"] { color: white; }
 .menu-toggle { display: none; border: 0; background: transparent; font-size: 25px; color: var(--navy); }
 .hero { background: linear-gradient(115deg, #f4f5f1 0%, #edf3f1 100%); padding: 88px 0 82px; }
 .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 75px; }
@@ -156,6 +157,7 @@ h3 { font-size: 20px; margin-bottom: 12px; }
 }
 .optional, .field-hint { color: var(--muted); font-size: 12px; font-weight: 400; }
 .field-hint { display: block; margin: 6px 0 0; }
+#submission-agreement { margin-bottom: 16px; }
 .field-hint a { color: var(--teal-dark); }
 .field-error { display: block; color: #a32929; font-size: 12px; margin-top: 5px; }
 .field-error:empty { display: none; }

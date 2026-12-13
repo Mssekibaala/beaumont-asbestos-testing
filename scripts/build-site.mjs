@@ -9,6 +9,7 @@ const HTML_FILES = [
   "index.html",
   "request-testing.html",
   "privacy.html",
+  "disclaimer.html",
   "concerned-about-a-material.html",
   "asbestos-testing-before-building-work.html",
   "help-after-asbestos-material-disturbed.html",
@@ -181,6 +182,14 @@ function transformHtml(source, config, mode, filename) {
   html = html.replaceAll(
     `${TEMPLATE_CITY}, ${TEMPLATE_STATE}`,
     `${config.city}, ${config.state}`
+  );
+
+  // Localize the header and footer brand initials.
+  const brandMark = config.city.trim().charAt(0).toUpperCase();
+
+  html = html.replaceAll(
+    '<span class="brand-mark">S</span>',
+    `<span class="brand-mark">${brandMark}</span>`
   );
 
   html = html.replaceAll(TEMPLATE_CITY, config.city);
