@@ -129,14 +129,66 @@ async function verifyTurnstile(token, secret, hostname) {
   );
 }
 
+function isValidNotificationEmail(value) {
+  return (
+    typeof value === "string" &&
+    value.length <= 254 &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+  );
+}
+
+async function resolveEnquiryNotificationRecipient(env) {
+  if (env.PORTFOLIO_CONFIG) {
+    try {
+      const configuredRecipient = cleanString(
+        await env.PORTFOLIO_CONFIG.get("ENQUIRY_NOTIFICATION_TO")
+      );
+
+      if (isValidNotificationEmail(configuredRecipient)) {
+        return configuredRecipient;
+      }
+
+      console.warn(
+        "Central enquiry notification recipient is missing or invalid."
+      );
+    } catch (error) {
+      console.warn(
+        "Central enquiry notification configuration read failed."
+      );
+    }
+  } else {
+    console.warn(
+      "Central portfolio configuration binding is unavailable."
+    );
+  }
+
+  const fallbackRecipient = cleanString(
+    env.ENQUIRY_NOTIFICATION_TO
+  );
+
+  if (isValidNotificationEmail(fallbackRecipient)) {
+    console.warn(
+      "Using local enquiry notification recipient fallback."
+    );
+
+    return fallbackRecipient;
+  }
+
+  throw new Error(
+    "No valid enquiry notification recipient is configured."
+  );
+}
+
 async function sendEnquiryNotification(env, enquiryId, reason, propertyType) {
   let notificationStatus = "failed";
 
   try {
+    const notificationRecipient =
+      await resolveEnquiryNotificationRecipient(env);
+
     if (
       !env.CLOUDFLARE_ACCOUNT_ID ||
-      !env.CLOUDFLARE_EMAIL_API_TOKEN ||
-      !env.ENQUIRY_NOTIFICATION_TO
+      !env.CLOUDFLARE_EMAIL_API_TOKEN
     ) {
       throw new Error("Email notification configuration is incomplete.");
     }
@@ -151,7 +203,7 @@ async function sendEnquiryNotification(env, enquiryId, reason, propertyType) {
         },
         body: JSON.stringify({
           from: "notifications@beaumontasbestostesting.com",
-          to: [env.ENQUIRY_NOTIFICATION_TO],
+          to: [notificationRecipient],
           subject: "New website enquiry received",
           text: [
             "A new website enquiry has been saved.",
@@ -169,10 +221,10 @@ async function sendEnquiryNotification(env, enquiryId, reason, propertyType) {
     const result = await response.json();
 
     const delivered = Array.isArray(result?.result?.delivered)
-      && result.result.delivered.includes(env.ENQUIRY_NOTIFICATION_TO);
+      && result.result.delivered.includes(notificationRecipient);
 
     const queued = Array.isArray(result?.result?.queued)
-      && result.result.queued.includes(env.ENQUIRY_NOTIFICATION_TO);
+      && result.result.queued.includes(notificationRecipient);
 
     if (response.ok && result.success === true && (delivered || queued)) {
       notificationStatus = "sent";

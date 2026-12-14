@@ -11,3 +11,7 @@ VOICE_AGENT_HANDOFF_ENABLED = "false"
 binding = "beaumont_enquiries"
 database_name = "beaumont-enquiries"
 database_id = "d3e3cee3-6034-4304-b90b-309cf2141abd"
+
+[[env.production.kv_namespaces]]
+binding = "PORTFOLIO_CONFIG"
+id = "53069251f6ca424489ea81154bdb8bee"
