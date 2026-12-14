@@ -138,45 +138,23 @@ function isValidNotificationEmail(value) {
 }
 
 async function resolveEnquiryNotificationRecipient(env) {
-  if (env.PORTFOLIO_CONFIG) {
-    try {
-      const configuredRecipient = cleanString(
-        await env.PORTFOLIO_CONFIG.get("ENQUIRY_NOTIFICATION_TO")
-      );
-
-      if (isValidNotificationEmail(configuredRecipient)) {
-        return configuredRecipient;
-      }
-
-      console.warn(
-        "Central enquiry notification recipient is missing or invalid."
-      );
-    } catch (error) {
-      console.warn(
-        "Central enquiry notification configuration read failed."
-      );
-    }
-  } else {
-    console.warn(
+  if (!env.PORTFOLIO_CONFIG) {
+    throw new Error(
       "Central portfolio configuration binding is unavailable."
     );
   }
 
-  const fallbackRecipient = cleanString(
-    env.ENQUIRY_NOTIFICATION_TO
+  const recipient = cleanString(
+    await env.PORTFOLIO_CONFIG.get("ENQUIRY_NOTIFICATION_TO")
   );
 
-  if (isValidNotificationEmail(fallbackRecipient)) {
-    console.warn(
-      "Using local enquiry notification recipient fallback."
+  if (!isValidNotificationEmail(recipient)) {
+    throw new Error(
+      "Central enquiry notification recipient is missing or invalid."
     );
-
-    return fallbackRecipient;
   }
 
-  throw new Error(
-    "No valid enquiry notification recipient is configured."
-  );
+  return recipient;
 }
 
 async function sendEnquiryNotification(env, enquiryId, reason, propertyType) {
